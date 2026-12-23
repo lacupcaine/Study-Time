@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile, total points, and daily streak counters. Timestamp fields must use FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "dailyGoalMinutes": { "type": "integer" },
+        "todayMinutes": { "type": "integer" },
+        "lastStudyDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "totalPoints",
+        "currentStreak",
+        "bestStreak",
+        "dailyGoalMinutes",
+        "todayMinutes",
+        "lastStudyDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Student study subject with chapters, custom icon/color/language, and attached book section text.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "iconName": { "type": "string" },
+        "colorHex": { "type": "integer" },
+        "languageTag": { "type": "string", "enum": ["ar", "en", "fr"] },
+        "totalChapters": { "type": "integer" },
+        "completedChapters": { "type": "integer" },
+        "currentChapterIndex": { "type": "integer" },
+        "currentChapterTitle": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "bookRangeLabel": { "type": "string" },
+        "bookContent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "iconName",
+        "colorHex",
+        "languageTag",
+        "totalChapters",
+        "completedChapters",
+        "currentChapterIndex",
+        "currentChapterTitle",
+        "bookTitle",
+        "bookRangeLabel",
+        "bookContent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed study session and planted tree in the student's Study Forest.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "subjectColorHex": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "bookRangeLabel": { "type": "string" },
+        "plannedMinutes": { "type": "integer" },
+        "focusedMinutes": { "type": "integer" },
+        "pointsEarned": { "type": "integer" },
+        "treeTier": { "type": "string", "enum": ["SAPLING", "YOUNG_TREE", "MATURE_TREE", "GOLDEN_VERIFIED"] },
+        "completionKind": { "type": "string", "enum": ["FULL", "MINOR_EARLY", "SIGNIFICANT_EARLY"] },
+        "quizPassed": { "type": "boolean" },
+        "quizScorePercent": { "type": "integer" },
+        "pomodoroCycles": { "type": "integer" },
+        "studyDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "subjectId",
+        "subjectName",
+        "subjectColorHex",
+        "chapterTitle",
+        "bookRangeLabel",
+        "plannedMinutes",
+        "focusedMinutes",
+        "pointsEarned",
+        "treeTier",
+        "completionKind",
+        "quizPassed",
+        "quizScorePercent",
+        "pomodoroCycles",
+        "studyDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Study planner task synchronized with Google Tasks when linked.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterIndex": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "googleTaskId": { "type": "string" },
+        "googleTaskListId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "subjectId",
+        "chapterIndex",
+        "completed",
+        "googleTaskId",
+        "googleTaskListId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and streak metrics isolated per user."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student subjects, chapter counters, and attached book excerpts."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Planted Study Forest trees and reward point breakdowns."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Study tasks synced with Google Tasks."
+    }
+  }
+}

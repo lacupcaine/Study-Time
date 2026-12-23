@@ -1,0 +1,6 @@
+{
+  "name": "Study Time",
+  "description": "Forest-inspired focus timer, botanical study tracker, Google Tasks sync, RTL Arabic support, and smart book-section comprehension quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
